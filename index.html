@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مملكة القائد للألعاب الشاملة</title>
+    <style>
+        :root {
+            --bg-color: #0a0000;
+            --primary-red: #ff0000;
+            --dark-red: #5a0000;
+            --card-bg: #1a0505;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: repeating-linear-gradient(45deg, #0f0000 25%, transparent 25%, transparent 75%, #0f0000 75%, #0f0000), repeating-linear-gradient(45deg, #0f0000 25%, var(--bg-color) 25%, var(--bg-color) 75%, #0f0000 75%, #0f0000);
+            background-position: 0 0, 10px 10px;
+            background-size: 20px 20px;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: radial-gradient(circle, var(--dark-red) 0%, black 100%);
+            border-bottom: 2px solid var(--primary-red);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.4);
+        }
+
+        h1 {
+            font-size: 4em;
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary-red), 0 0 20px var(--primary-red), 0 0 40px var(--dark-red);
+            letter-spacing: 3px;
+        }
+
+        /* شريط الأقسام */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--primary-red);
+        }
+
+        .cat-btn {
+            background: #000;
+            color: #fff;
+            border: 1px solid var(--primary-red);
+            padding: 10px 20px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 5px rgba(255, 0, 0, 0.2);
+        }
+
+        .cat-btn:hover, .cat-btn.active {
+            background: var(--primary-red);
+            box-shadow: 0 0 15px var(--primary-red);
+            transform: translateY(-3px);
+            font-weight: bold;
+        }
+
+        /* شبكة الألعاب */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            padding: 40px;
+            min-height: 50vh;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid #330000;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .game-card:hover {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+            transform: scale(1.05);
+            background: #2a0000;
+        }
+
+        .game-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px var(--primary-red);
+        }
+
+        .game-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ffcccc;
+        }
+
+        .play-btn {
+            background: transparent;
+            color: var(--primary-red);
+            border: 2px solid var(--primary-red);
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .play-btn:hover {
+            background: var(--primary-red);
+            color: white;
+            box-shadow: 0 0 15px var(--primary-red);
+        }
+
+        /* الفوتر الفخم */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: black;
+            color: var(--primary-red);
+            border-top: 2px solid var(--primary-red);
+            font-size: 1.6em;
+            font-weight: bold;
+            text-shadow: 0 0 10px var(--primary-red);
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>مملكة القائد</h1>
+        <p style="color: #ff9999; font-size: 1.2em;">العب مباشرة - الترتيب الأقوى - الحفظ التلقائي</p>
+    </header>
+
+    <div class="category-nav" id="categoryNav">
+        </div>
+
+    <div class="games-grid" id="gamesGrid">
+        </div>
+
+    <footer>
+        ✦ محفوظ بي حقوق القائد ✦
+    </footer>
+
+    <script>
+        // قاعدة بيانات الألعاب (يمكنك نسخ الأسطر وتغيير الأسماء لتصل لـ 200 لعبة وأكثر)
+        const gamesDatabase = [
+            // ألعاب تينسنت وببجي
+            { title: "PUBG Mobile", category: "tencent", icon: "🪖", url: "https://now.gg/apps/tencent-games/6700/pubg-mobile.html" },
+            { title: "PUBG New State", category: "tencent", icon: "🚀", url: "https://now.gg/apps/krafton/8244/new-state-mobile.html" },
+            { title: "Call of Duty Mobile", category: "tencent", icon: "🎯", url: "https://now.gg/apps/activision-publishing-inc/1378/call-of-duty.html" },
+            
+            // ألعاب فري فاير (جارينا)
+            { title: "Free Fire", category: "garena", icon: "🔥", url: "https://now.gg/apps/garena-international-i/5067/free-fire.html" },
+            { title: "Free Fire MAX", category: "garena", icon: "💥", url: "https://now.gg/apps/garena-international-i/5067/free-fire.html" },
+
+            // عالم مفتوح وحياة
+            { title: "GTA San Andreas", category: "openworld", icon: "🚗", url: "https://www.xbox.com/play" },
+            { title: "GTA Vice City", category: "openworld", icon: "🌴", url: "https://www.xbox.com/play" },
+            { title: "Genshin Impact", category: "openworld", icon: "⚔️", url: "https://now.gg/apps/hoyoverse/1234/genshin.html" },
+            { title: "Minecraft", category: "openworld", icon: "🧱", url: "https://classic.minecraft.net/" },
+            { title: "The Sims FreePlay", category: "openworld", icon: "🏡", url: "https://now.gg" },
+            { title: "Roblox", category: "openworld", icon: "🔲", url: "https://now.gg/apps/roblox-corporation/5349/roblox.html" },
+
+            // ألعاب الجري والسيارات
+            { title: "Subway Surfers", category: "running", icon: "🏃", url: "https://poki.com/en/g/subway-surfers" },
+            { title: "Temple Run 2", category: "running", icon: "🏃‍♂️", url: "https://poki.com/en/g/temple-run-2" },
+            { title: "Traffic Rider", category: "running", icon: "🏍️", url: "https://poki.com/en/g/traffic-rider" },
+            { title: "Asphalt 9", category: "running", icon: "🏎️", url: "https://www.xbox.com/play" },
+            { title: "NFS No Limits", category: "running", icon: "🏁", url: "https://now.gg" },
+            { title: "Hill Climb Racing", category: "running", icon: "🚙", url: "https://poki.com" },
+
+            // أكشن وقتال
+            { title: "Mortal Kombat", category: "action", icon: "💀", url: "https://now.gg" },
+            { title: "Shadow Fight 3", category: "action", icon: "🥷", url: "https://now.gg" },
+            { title: "Injustice 2", category: "action", icon: "🦸", url: "https://now.gg" },
+            { title: "Streets of Rage 4", category: "action", icon: "👊", url: "https://now.gg" },
+            { title: "Dead Cells", category: "action", icon: "🗡️", url: "https://now.gg" },
+            { title: "Among Us", category: "action", icon: "👽", url: "https://now.gg/apps/innersloth-llc/4047/among-us.html" },
+            { title: "Clash of Clans", category: "action", icon: "🏰", url: "https://now.gg" },
+
+            // كاجوال ورياضة (ألعاب خفيفة تعمل فوراً)
+            { title: "8 Ball Pool", category: "casual", icon: "🎱", url: "https://miniclip.com/games/8-ball-pool-multiplayer" },
+            { title: "Ludo Club", category: "casual", icon: "🎲", url: "https://poki.com/en/g/ludo-hero" },
+            { title: "Candy Crush", category: "casual", icon: "🍬", url: "https://king.com/game/candycrush" },
+            { title: "eFootball 2024", category: "casual", icon: "⚽", url: "https://now.gg" },
+            { title: "Brain Test", category: "casual", icon: "🧠", url: "https://poki.com/en/g/brain-test" },
+            { title: "Chess", category: "casual", icon: "♟️", url: "https://poki.com/en/g/master-chess" },
+            { title: "Sudoku", category: "casual", icon: "🔢", url: "https://poki.com/en/g/sudoku" },
+            { title: "Monument Valley", category: "casual", icon: "🏛️", url: "https://now.gg" },
+            { title: "Limbo", category: "casual", icon: "🕷️", url: "https://now.gg" },
+            { title: "Poppy Playtime", category: "casual", icon: "🧸", url: "https://now.gg" }
+        ];
+
+        // يمكنك نسخ أي سطر من الأعلى ولصقه لتصل إلى 200 لعبة بسهولة!
+
+        const categories = [
+            { id: 'all', name: 'كل الألعاب' },
+            { id: 'tencent', name: 'ألعاب Tencent' },
+            { id: 'garena', name: 'ألعاب Garena' },
+            { id: 'openworld', name: 'عالم مفتوح وحياة' },
+            { id: 'running', name: 'سباق وجري' },
+            { id: 'action', name: 'أكشن وقتال' },
+            { id: 'casual', name: 'كاجوال ورياضة' }
+        ];
+
+        const navContainer = document.getElementById('categoryNav');
+        const gridContainer = document.getElementById('gamesGrid');
+
+        // بناء أزرار الأقسام
+        categories.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.className = `cat-btn ${cat.id === 'all' ? 'active' : ''}`;
+            btn.textContent = cat.name;
+            btn.onclick = () => filterGames(cat.id, btn);
+            navContainer.appendChild(btn);
+        });
+
+        // دالة عرض الألعاب
+        function renderGames(filterId) {
+            gridContainer.innerHTML = '';
+            const filteredGames = filterId === 'all' 
+                ? gamesDatabase 
+                : gamesDatabase.filter(game => game.category === filterId);
+
+            filteredGames.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div>
+                        <div class="game-icon">${game.icon}</div>
+                        <div class="game-title">${game.title}</div>
+                    </div>
+                    <a href="${game.url}" target="_blank" class="play-btn">تشغيل اللعبة</a>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        // دالة التصفية (الفلتر)
+        function filterGames(categoryId, clickedBtn) {
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            clickedBtn.classList.add('active');
+            renderGames(categoryId);
+        }
+
+        // تشغيل العرض الافتراضي
+        renderGames('all');
+    </script>
+</body>
+</html>
